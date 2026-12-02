@@ -29,4 +29,3 @@ try {
     http_response_code(500);
     die('No fue posible conectar con la base de datos. Revisa la configuración del servicio.');
 }
-?>
