@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Sistema de Reservaciones</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+/* Estilo general para el contenedor del formulario */
+.form-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Título principal */
+.form-container h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.8rem;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 0.75rem;
+}
+
+/* Estilo de las etiquetas */
+.form-container label {
+    display: block;
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+    color: #34495e;
+    font-size: 0.95rem;
+}
+
+/* Estilo de los campos de entrada */
+.form-container input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+    background-color: #fafafa;
+}
+
+/* Efecto al enfocar los campos */
+.form-container input:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+    background-color: #ffffff;
+}
+
+/* Botón de envío */
+.form-container button {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0.9rem;
+    background-color: #b01c44;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+/* Efecto hover en botón */
+.form-container button:hover {
+    background-color: #cb5e7b;
+}
+
+/* Efecto al hacer clic */
+.form-container button:active {
+    transform: scale(0.98);
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 600px) {
+    .form-container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+    
+    .form-container h2 {
+        font-size: 1.5rem;
+    }
+}
+.img {
+    background-image: url('https://images.pexels.com/photos/36587594/pexels-photo-36587594.jpeg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}
+/* Estilo para los enlaces de navegación */
+.vinc {
+    display: inline-block;
+    margin-top: 15px;
+    color: #7f8c8d; /* Un gris elegante para que no compita con el botón */
+    text-decoration: none; /* Quitamos el subrayado feo */
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%; /* Para que se centren bien en el contenedor */
+}
+
+/* Efecto al pasar el mouse */
+.vinc:hover {
+    color: #b01c44; /* Cambia al color de AGIV Hotels */
+    text-decoration: underline; /* Aparece el subrayado solo al pasar el mouse */
+    transform: translateX(5px); /* Un pequeño movimiento a la derecha */
+}
+
+/* Estilo para el segundo enlace (el de registro) */
+.vinc[href="registro.html"] {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #34495e;
+}
+    </style>
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+    ></script>
+</head>
+<body>
+    <div class="img">
+        <br><br><br>
+    <section class="form-container">
+        <h2>Iniciar Sesión</h2>
+        <form action="validar_login.php" method="POST">
+            <label>Correo Electrónico:</label>
+            <input type="email" name="email" required>
+
+            <label>Contraseña:</label>
+            <input type="password" name="password" required>
+
+            <!-- Cloudflare Turnstile -->
+            <div class="cf-turnstile"
+                 data-sitekey="0x4AAAAAAGJyObnI3Wzn3DmG"
+                 data-theme="light">
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+        <div style="margin-top: 20px; text-align: center;">
+            <a class="vinc" href="index.php">← Regresar a página principal</a>
+            <a class="vinc" href="registro.html">¿No tienes una cuenta? Regístrate aquí</a>
+        </div>
+    </section>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+*.zip
+*.rar
+README_RENDER.md
+LEEME_PRIMERO.txt

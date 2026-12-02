@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Sistema de Reservaciones</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        /* Estilo general para el contenedor del formulario */
+        .form-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.75rem;
+        }
+
+        /* Estilo de las etiquetas */
+        .form-container label {
+            display: block;
+            margin-top: 1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+            color: #34495e;
+            font-size: 0.95rem;
+        }
+
+        /* Estilo de los campos de entrada */
+        .form-container input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #dcdde1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+            background-color: #fafafa;
+        }
+
+        /* Efecto al enfocar los campos */
+        .form-container input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+            background-color: #ffffff;
+        }
+
+        /* Botón de envío */
+        .form-container button {
+            display: block;
+            width: 100%;
+            margin-top: 2rem;
+            padding: 0.9rem;
+            background-color: #b01c44;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        /* Efecto hover en botón */
+        .form-container button:hover {
+            background-color: #db5679;
+        }
+
+        /* Efecto al hacer clic */
+        .form-container button:active {
+            transform: scale(0.98);
+        }
+
+        /* Estado deshabilitado del botón */
+        .form-container button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Espaciado entre grupos de formulario (opcional) */
+        .form-container input:not(:last-of-type) {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Estilos para el nuevo apartado de Términos y Condiciones */
+        .terminos-container {
+            margin-top: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #34495e;
+        }
+
+        .terminos-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #b01c44;
+        }
+
+        .terminos-container label {
+            display: inline;
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .terminos-container a {
+            color: #b01c44;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .terminos-container a:hover {
+            text-decoration: underline;
+        }
+
+        /* Estilos del Modal de Términos y Condiciones */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1rem;
+        }
+
+        .modal-content-box {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .modal-content-box h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 0.5rem;
+        }
+
+        .modal-content-box h4 {
+            color: #b01c44;
+            font-size: 1rem;
+            margin-top: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-content-box p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.5;
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+
+        .btn-cerrar-modal {
+            background-color: #b01c44;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            display: block;
+            width: 100%;
+            margin-top: 1.5rem;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cerrar-modal:hover {
+            background-color: #db5679;
+        }
+
+        /* Adaptación para pantallas pequeñas */
+        @media (max-width: 600px) {
+            .form-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .form-container h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .img {
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+        }
+
+        .vinc {
+            display: inline-block;
+            margin-top: 15px;
+            color: #7f8c8d;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .vinc:hover {
+            color: #b01c44;
+            text-decoration: underline;
+            transform: translateX(5px);
+        }
+
+        .vinc[href="registro.html"] {
+            margin-top: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+    </style>
+    <script
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+        async
+        defer
+    ></script>
+</head>
+<body>
+    <div class="img">
+        <br><br><br>
+        <section class="form-container">
+            <h2>Crear Cuenta de Huésped</h2>
+            <form action="guardar_cliente.php" method="POST" id="formRegistro">
+                <label>Nombre:</label>
+                <input type="text" name="nombre" required>
+
+                <label>Apellidos:</label>
+                <input type="text" name="apellidos" required>
+
+                <label>Email (será tu usuario):</label>
+                <input type="email" name="email" required>
+
+                <label>Teléfono:</label>
+                <input type="tel" name="telefono">
+
+                <label>Contraseña:</label>
+                <input type="password" name="password" required>
+
+                <!-- NUEVO APARTADO: Términos y Condiciones -->
+                <div class="terminos-container">
+                    <input type="checkbox" id="terminos" name="terminos" required>
+                    <label for="terminos">
+                        He leído y acepto los <a href="#" id="abrirModal">Términos y Condiciones</a> y la Política de Privacidad.
+                    </label>
+                </div>
+
+                <!-- Cloudflare Turnstile -->
+                <div class="cf-turnstile"
+                     data-sitekey="0x4AAAAAAGJyObnI3Wzn3DmG"
+                     data-theme="light">
+                </div>
+
+                <!-- Botón de Registro (Configurado con ID y disabled por defecto) -->
+                <button type="submit" id="btnRegistrarse" disabled>Registrarse</button>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <a class="vinc" href="index.html">← Regresar a página principal</a>
+                    <a class="vinc" href="login.html">¿Ya tienes una cuenta? Inicia sesión aquí</a>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Modal nativo en CSS/JS para mostrar los Términos y Condiciones -->
+    <div class="modal-overlay" id="modalTerminos">
+        <div class="modal-content-box">
+            <h3>Términos, Condiciones y Políticas de Privacidad</h3>
+            
+            <p>Bienvenido a nuestro sistema de reservaciones hoteleras. Al registrarte y utilizar nuestra plataforma, aceptas formalmente los términos y condiciones descritos a continuación.</p>
+
+            <h4>1. Registro y Seguridad de la Cuenta</h4>
+            <p>El usuario es responsable de mantener la confidencialidad de su contraseña y de los datos proporcionados en su perfil. Cualquier actividad realizada bajo su cuenta será de su entera responsabilidad. Nos reservamos el derecho de suspender cuentas que presenten información falsa o actividades sospechosas.</p>
+
+            <h4>2. Políticas de Reservación y Estancia</h4>
+            <p>Las reservaciones realizadas a través de la plataforma están sujetas a disponibilidad del hotel. Al confirmar una estancia, el usuario se compromete a cumplir con las normas internas del establecimiento, horarios de check-in (15:00 hrs) y check-out (12:00 hrs), así como el respeto a las instalaciones y al personal.</p>
+
+            <h4>3. Cancelaciones y Reembolsos</h4>
+            <p>Las políticas de cancelación varían según la temporada y la tarifa seleccionada. Las cancelaciones realizadas con al menos 48 horas de anticipación a la fecha de llegada podrán calificar para un reembolso total o parcial conforme a las políticas específicas de cada habitación.</p>
+
+            <h4>4. Protección de Datos Personales (Privacidad)</h4>
+            <p>Los datos recabados durante tu registro (nombre, apellidos, correo electrónico y teléfono) son tratados bajo estricta confidencialidad. Serán utilizados exclusivamente para la gestión de tus reservaciones, facturación y comunicación directa relacionada con el servicio de hospedaje, sin ser compartidos con terceros ajenos a la operación hotelera.</p>
+
+            <button type="button" class="btn-cerrar-modal" id="cerrarModal">Entendido y de acuerdo</button>
+        </div>
+    </div>
+
+    <!-- Script para el comportamiento del Checkbox y el Modal -->
+    <script>
+        const checkboxTerminos = document.getElementById('terminos');
+        const btnRegistrarse = document.getElementById('btnRegistrarse');
+        const modalTerminos = document.getElementById('modalTerminos');
+        const abrirModal = document.getElementById('abrirModal');
+        const cerrarModal = document.getElementById('cerrarModal');
+
+        // Habilitar / Deshabilitar botón según la casilla
+        checkboxTerminos.addEventListener('change', function() {
+            btnRegistrarse.disabled = !this.checked;
+        });
+
+        // Abrir modal de términos
+        abrirModal.addEventListener('click', function(e) {
+            e.preventDefault();
+            modalTerminos.style.display = 'flex';
+        });
+
+        // Cerrar modal
+        cerrarModal.addEventListener('click', function() {
+            modalTerminos.style.display = 'none';
+        });
+
+        // Cerrar modal haciendo clic fuera de la caja
+        modalTerminos.addEventListener('click', function(e) {
+            if (e.target === modalTerminos) {
+                modalTerminos.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

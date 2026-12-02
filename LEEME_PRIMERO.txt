@@ -1,0 +1,154 @@
+AGIV HOTELS - VERSION PARA SUPABASE
+==================================
+
+IMPORTANTE
+----------
+Esta carpeta conserva los archivos originales del proyecto y sus nombres.
+Se modificaron las conexiones y consultas PHP para usar PDO + PostgreSQL de Supabase.
+Los archivos login.html y registro.html y el diseno CSS/HTML se conservaron.
+
+CONTENIDO
+---------
+index.php                 Inicio y catalogo de hoteles.
+login.html                Formulario original de inicio de sesion.
+validar_login.php         Verifica usuario y contrasena con PHP.
+registro.html             Formulario original de registro.
+guardar_cliente.php       Registra clientes y guarda password_hash().
+perfil.php                Consulta y actualiza el perfil del usuario conectado.
+reserva.php               Muestra las fechas ocupadas de la habitacion 1 (como el original).
+confirmar_reserva.php     Comprueba fechas y guarda la reservacion.
+mis_favoritos.php         Muestra favoritos del usuario conectado.
+agregar_favorito.php      Agrega o quita favoritos.
+logout.php                Cierra la sesion.
+config.php                Conexion privada PHP -> PostgreSQL de Supabase.
+supabase_migracion.sql    Crea las 6 tablas e importa los datos del SQL original.
+
+PASO 1. CREAR EL PROYECTO EN SUPABASE
+-------------------------------------
+1. Entra a https://supabase.com/dashboard
+2. Crea un proyecto nuevo.
+3. Guarda la contrasena de la base de datos.
+4. Espera a que el proyecto termine de crearse.
+
+PASO 2. CREAR TABLAS E IMPORTAR LOS DATOS
+-----------------------------------------
+1. Abre el proyecto de Supabase.
+2. Entra a SQL Editor.
+3. Selecciona New query.
+4. Abre supabase_migracion.sql de esta carpeta.
+5. Copia TODO el contenido y pegalo en SQL Editor.
+6. Presiona Run.
+
+El archivo SQL crea las seis tablas que aparecen en db_hot_trans.sql:
+ciudad, cliente, favorito, habitacion, hotel y reservacion.
+Tambien importa los registros del respaldo original, conserva los hashes de
+contrasena y deja las identidades listas para generar nuevos IDs.
+
+NOTA: El SQL se debe ejecutar una sola vez en un proyecto nuevo/vacio. Si ya
+creaste tablas con los mismos nombres, no lo ejecutes encima porque dara error.
+
+PASO 3. COPIAR LOS DATOS DE CONEXION A config.php
+------------------------------------------------
+1. En Supabase abre el boton Connect (o Settings > Database).
+2. Busca Connection string / Direct connection.
+3. Copia el host, puerto, base de datos y usuario que muestra Supabase.
+4. Abre config.php en Visual Studio Code.
+5. Sustituye estos valores:
+
+   $host = 'db.TU_PROJECT_REF.supabase.co';
+   $port = '5432';
+   $dbname = 'postgres';
+   $user = 'postgres';
+   $password = 'PON_AQUI_TU_PASSWORD';
+
+   por los valores reales de TU proyecto. No uses los datos de ejemplo.
+
+Si tu red/hosting no permite la conexion directa IPv6, selecciona en Supabase
+la cadena Session pooler y copia host, puerto y usuario EXACTAMENTE como aparecen.
+No cambies el resto de la cadena por tu cuenta.
+
+PASO 4. PREPARAR PHP EN XAMPP
+-----------------------------
+1. En XAMPP Control Panel, junto a Apache, abre Config > PHP (php.ini).
+2. Busca estas extensiones y quita el punto y coma inicial si lo tienen:
+
+   extension=pdo_pgsql
+   extension=pgsql
+
+3. Guarda php.ini y reinicia Apache.
+4. Para comprobarlo, crea temporalmente un archivo info.php con:
+
+   <?php phpinfo(); ?>
+
+   Abre http://localhost/info.php y busca pdo_pgsql. Despues elimina info.php.
+
+Si esas extensiones no aparecen en tu instalacion de PHP, instala/habilita el
+controlador PostgreSQL que corresponda a tu version de PHP y arquitectura.
+
+PASO 5. PONER EL PROYECTO EN VISUAL STUDIO CODE
+----------------------------------------------
+1. Copia la carpeta AGIV_Hotels_Supabase dentro de:
+   C:\xampp\htdocs\
+2. Abre esa carpeta en Visual Studio Code.
+3. Completa config.php con las credenciales de Supabase.
+4. Inicia Apache desde XAMPP.
+5. Abre:
+   http://localhost/AGIV_Hotels_Supabase/index.php
+
+PASO 6. API REST DE SUPABASE
+----------------------------
+El proyecto PHP usa la conexion PostgreSQL privada para conservar la logica
+actual y no exponer credenciales en el navegador.
+
+Supabase tambien genera la API REST. En el Dashboard revisa Integrations > Data API
+(o Settings > API) y confirma que el esquema public este expuesto.
+La URL base tiene esta forma:
+
+https://TU_PROJECT_REF.supabase.co/rest/v1/
+
+Ejemplo para consultar el catalogo de hoteles desde una aplicacion externa:
+
+GET https://TU_PROJECT_REF.supabase.co/rest/v1/hotel?select=*
+
+Encabezados:
+apikey: TU_PUBLISHABLE_KEY
+Authorization: Bearer TU_PUBLISHABLE_KEY
+
+La migracion permite lectura publica de ciudad, hotel y habitacion.
+Las tablas cliente, reservacion y favorito no tienen politicas publicas; no se
+pueden consultar desde un cliente anonimo. No abras esas tablas ni publiques
+la contrasena de PostgreSQL o una secret/service_role key.
+
+CAMBIOS REALIZADOS EN EL CODIGO
+-------------------------------
+- Se agrego config.php para centralizar la conexion PDO a PostgreSQL.
+- Se sustituyo mysqli por PDO y consultas preparadas.
+- Se adapto INSERT IGNORE a INSERT ... ON CONFLICT DO NOTHING.
+- Se adaptaron las consultas y resultados de MySQL a PostgreSQL/PDO.
+- Se retiro el bloque de depuracion que mostraba datos de sesion en index.php.
+- perfil.php ahora exige una sesion real; se elimino el usuario de prueba ID 1.
+- Se conserva password_hash() y password_verify() para los hashes bcrypt existentes.
+- Se mantiene la habitacion ID 1 en reserva.php porque asi venia en tu archivo.
+- Se corrigio la comprobacion de cruce de fechas de reservacion.
+- Se agregaron comentarios en español donde se adapto la conexion, consulta o seguridad.
+
+LIMITACIONES / COSAS QUE SIGUEN COMO EN EL ORIGINAL
+--------------------------------------------------
+- reserva.php sigue usando la habitacion 1; no se agrego un selector nuevo.
+- Los formularios HTML mantienen sus campos y su apariencia originales.
+- La autenticacion sigue siendo PHP Session, no Supabase Auth.
+- Para permitir que una app movil gestione reservas/favoritos de forma segura,
+  despues habra que migrar la identidad de cliente a Supabase Auth y crear RLS
+  por usuario. No se debe resolver publicando las tablas personales.
+- La comprobacion de disponibilidad se hace desde PHP; para un sistema con
+  reservas simultaneas de muchos usuarios conviene reforzarla con una regla
+  transaccional en la base de datos.
+
+SEGURIDAD
+---------
+No subas config.php con la contrasena real a GitHub ni la compartas.
+No coloques la contrasena de PostgreSQL, una secret key ni service_role key en
+HTML, JavaScript o una aplicacion movil.
+
+Si aparece un error de conexion, revisa primero host, puerto, usuario, password,
+SSL y que pdo_pgsql este habilitado en PHP.
