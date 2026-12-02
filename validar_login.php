@@ -1,4 +1,7 @@
+
 <?php
+session_start();
+
 require_once __DIR__ . '/turnstile.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -7,7 +10,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-session_start();
 require_once __DIR__ . '/config.php'; // Aqui se conecta PHP con PostgreSQL en Supabase.
 
 // Variables de control del mensaje original.
@@ -59,9 +61,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         .icon { font-size: 50px; margin-bottom: 20px; color: <?= $exito ? '#27ae60' : '#b01c44' ?>; }
         h2 { color: #333; margin: 0; font-family: 'Georgia', serif; }
         p { color: #666; margin: 15px 0 25px; font-size: 0.95em; }
-        .loader { 
-            border: 4px solid #f3f3f3; border-top: 4px solid <?= $color_leonardo ?>; 
-            border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; 
+        .loader {
+            border: 4px solid #f3f3f3; border-top: 4px solid <?= $color_leonardo ?>;
+            border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite;
             display: <?= $exito ? 'inline-block' : 'none' ?>; margin-top: 10px;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -74,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="icon"><?= $exito ? '🔓' : '🔒' ?></div>
     <h2><?= $mensaje ?></h2>
     <p><?= $sub_mensaje ?></p>
-    
+
     <?php if ($exito): ?>
         <div class="loader"></div>
     <?php else: ?>
