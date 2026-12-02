@@ -424,7 +424,7 @@ if ($id_hab > 0) {
     <?php else: ?>
 
         <p style="font-size:14px;color:#888;">
-            No hay reservaciones previas para esta habitación.
+            No hay reservaciones previas para esta habitación
         </p>
 
     <?php endif; ?>
