@@ -1,7 +1,11 @@
 <?php
 
+error_log("AGIV DEBUG: Ejecutando confirmar_reserva.php");
+
 if (headers_sent($archivo, $linea)) {
     error_log("AGIV DEBUG: La salida comenzó en $archivo, línea $linea");
+} else {
+    error_log("AGIV DEBUG: Todavía no se ha enviado ninguna salida");
 }
 
 session_start();
