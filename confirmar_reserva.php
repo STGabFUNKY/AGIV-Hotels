@@ -415,7 +415,7 @@ if ($id_hab > 0) {
                     al <strong><?= htmlspecialchars($row['fecha_check_out']) ?></strong>
                 </span>
 
-                <span class="status-tag">OCUPADO</span>
+                <span class="status-tag">OCUPADO,</span>
 
             </div>
 
