@@ -83,4 +83,3 @@ function responderPayPal($metodo, $ruta, $token, $datos = null) {
 
     return $resultado;
 }
-?>
